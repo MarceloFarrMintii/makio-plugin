@@ -13,7 +13,7 @@ Versión del plugin para el directorio de Claude. Reúne el conector de Makio (`
 
 ## Qué envía
 
-El archivo 3D o los pasos del diseño, las opciones de impresión y la comuna, a makio.cl, por el conector. Los modelos se guardan con un identificador aleatorio y los ve quien tenga el enlace: no conviene subir diseños confidenciales. No se envían la conversación, contraseñas ni datos de pago.
+El archivo 3D o los pasos del diseño, las opciones de impresión y la comuna, a makio.cl, por el conector. Para una pieza con logo, la forma del logo. Para una litofanía, la foto reducida a 180 puntos en grises, que se guarda para poder cambiar la medida. Los modelos se guardan con un identificador aleatorio y los ve quien tenga el enlace: no conviene subir diseños confidenciales. No se envían la conversación, contraseñas ni datos de pago.
 
 Ninguna herramienta cobra ni crea pedidos. La persona revisa y paga en makio.cl.
 

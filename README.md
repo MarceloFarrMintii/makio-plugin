@@ -58,6 +58,7 @@ npx skills add MarceloFarrMintii/makio-plugin
 | `disenar_pieza_3d` | Construye un sólido a partir de medidas |
 | `personalizar_pieza_de_galeria` | Configura uno de 94 modelos |
 | `crear_pieza_con_logo` | Medalla, llavero, galvano, logo de sobremesa o sello a partir de un PNG, JPG o SVG |
+| `crear_litofania` | Placa en relieve que muestra una foto a contraluz |
 | `relieve_de_chile` | Genera el relieve de cualquier lugar del país |
 | `materiales_y_precios` | Tarifas, colores, plazos y talleres |
 | `preparar_compra` | Devuelve el total y el enlace donde la persona paga |
@@ -73,7 +74,7 @@ Ninguna herramienta cobra. La persona revisa y paga en la página de Makio.
 
 **Requirements.** Internet access. No account, API key or local install. `imprimir-3d` uses `curl` to upload files of up to 4 MB, and Python 3 only when the agent has no internet access.
 
-**What it sends.** The 3D file or the design steps, the options and the comuna, to https://makio.cl. Uploaded models are stored under a random id: anyone with the link can see them. Do not upload confidential designs.
+**What it sends.** The 3D file or the design steps, the options and the comuna, to https://makio.cl. For a logo part, its shape. For a lithophane, the photo reduced to 180 points in grayscale. Uploaded models are stored under a random id: anyone with the link can see them. Do not upload confidential designs.
 
 **Privacy.** https://makio.cl/legal/privacidad
 
