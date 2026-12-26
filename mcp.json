@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "makio": {
+      "type": "http",
+      "url": "https://makio.cl/mcp"
+    }
+  }
+}

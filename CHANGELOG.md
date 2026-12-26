@@ -1,0 +1,10 @@
+# Cambios
+
+## 1.1.0 · 26-12-2026
+
+- Manifiesto para Grok Bot y Cursor: `.cursor-plugin/plugin.json`, `mcp.json` y logo.
+- La guía incluye las piezas con logo: medallas, llaveros, galvanos, logos de sobremesa y sellos.
+
+## 1.0.0
+
+- Conector MCP y guía para Claude Code, Gemini CLI y otros clientes.

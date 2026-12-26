@@ -1,6 +1,6 @@
 ---
 name: imprimir-3d
-description: Cotiza, genera y pide impresiones 3D con despacho en Chile. Usar cuando la persona quiere fabricar una pieza en Chile, saber cuánto cuesta imprimir un archivo STL, 3MF, OBJ o STEP, obtener un repuesto, un objeto con nombre o texto, letras para un local o el relieve de un cerro.
+description: Cotiza, genera y pide impresiones 3D con despacho en Chile. Usar cuando la persona quiere fabricar una pieza en Chile, saber cuánto cuesta imprimir un archivo STL, 3MF, OBJ o STEP, obtener un repuesto, un objeto con nombre o texto, letras para un local, una medalla, llavero, galvano o sello con un logo, o el relieve de un cerro.
 ---
 
 # Imprimir en 3D en Chile con Makio
@@ -13,6 +13,7 @@ description: Cotiza, genera y pide impresiones 3D con despacho en Chile. Usar cu
 | Un archivo en un entorno sin internet, como el de Claude en la web | `enviar_modelo_3d` (abajo) |
 | Una idea simple: caja, soporte, placa, llavero | `disenar_pieza_3d` |
 | Llaveros, letras volumétricas, trofeos, lámparas, floreros, relojes, ajedrez | `personalizar_pieza_de_galeria`; para una serie con textos distintos, `textos` |
+| Una medalla, llavero, galvano, logo de sobremesa o sello con un logo en PNG, JPG o SVG | `crear_pieza_con_logo` (abajo) |
 | Un cerro, volcán, isla o ciudad | `relieve_de_chile`; con `paneles` 2 o 3 genera un mural de hasta 72 cm |
 | Una forma orgánica o compleja | Modelarla con OpenSCAD, CadQuery, Blender o Claude 3D Builds y subir el STL |
 
@@ -29,6 +30,14 @@ La respuesta incluye `modelo.id`, el precio y `enlaces.comprar`. Para archivos m
 ## Enviar un archivo sin internet
 
 `enviar_modelo_3d` llamada sin líneas entrega un script de Python que convierte el archivo en líneas de texto. Ejecutarlo y copiar las líneas, sin cambios, en la misma herramienta. La respuesta indica si falta alguna. No pedir a la persona que suba el archivo. Con archivos muy detallados, como relieves o figuras escaneadas, conviene la tarjeta de `subir_modelo_3d`.
+
+## Crear una pieza con un logo
+
+1. Preguntar a la persona si tiene autorización para usar el logo. Sin su respuesta, la herramienta no crea la pieza.
+2. `crear_pieza_con_logo` llamada sin líneas entrega un script de Python que reduce la imagen a unas 30 a 80 líneas de texto. Ejecutarlo y copiar las líneas, sin cambios, en la misma herramienta, con la pieza, la medida y el texto.
+3. Revisar en la imagen que el relieve muestre el dibujo. Si se levantó el fondo o falta una zona, repetir con el código de carga y otro `umbral` o `invertir`, sin volver a enviar las líneas.
+
+Sin un entorno de código, la primera llamada entrega también un enlace a la página con la pieza y las medidas elegidas, donde la persona sube la imagen.
 
 ## Taller específico
 

@@ -1,0 +1,16 @@
+{
+  "name": "makio",
+  "displayName": "Makio",
+  "version": "1.1.0",
+  "description": "Design, quote and order 3D printed parts in Chile: STL, 3MF, OBJ and STEP files, custom parts from measurements, logo medals and relief maps. Delivery in Chile only.",
+  "author": { "name": "Makio", "email": "hola@makio.cl" },
+  "homepage": "https://makio.cl/conectar/grok-bot",
+  "repository": "https://github.com/MarceloFarrMintii/makio-plugin",
+  "license": "MIT",
+  "logo": "assets/logo.png",
+  "keywords": ["3d-printing", "manufacturing", "stl", "step", "3mf", "spare-parts", "chile"],
+  "category": "integrations",
+  "tags": ["3d-printing", "manufacturing", "shopping"],
+  "skills": "./skills/",
+  "mcpServers": "./mcp.json"
+}
