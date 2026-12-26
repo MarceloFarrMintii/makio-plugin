@@ -56,7 +56,7 @@ Makio asigna el taller sin costo. Si la persona nombra uno (por ejemplo, Rabbit 
 
 1. Revisar la imagen que devuelve la herramienta: que la forma sea la pedida.
 2. Leer los avisos (paredes delgadas, partes sueltas, tamaño) y corregir el diseño si corresponde.
-3. Informar precio, material, medidas y plazo. El precio no incluye el despacho.
+3. Informar precio, material, medidas y plazo. El despacho se suma según la comuna.
 4. Si el total no alcanza el pedido mínimo, informarlo: se puede completar con más unidades u otras piezas.
 
 `preparar_compra` reúne varias piezas en un carro. La persona revisa y paga en la página: ninguna herramienta cobra.
