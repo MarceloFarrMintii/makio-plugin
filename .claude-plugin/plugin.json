@@ -1,0 +1,18 @@
+{
+  "name": "makio",
+  "version": "1.0.0",
+  "description": "Cotiza, genera y pide impresiones 3D en Chile: precio final al instante, catálogo configurable, relieves de cualquier lugar del país y despacho a todas las comunas.",
+  "author": {
+    "name": "Makio"
+  },
+  "license": "MIT",
+  "keywords": [
+    "impresion-3d",
+    "3d-printing",
+    "chile",
+    "stl",
+    "3mf"
+  ],
+  "homepage": "https://makio.cl",
+  "repository": "https://github.com/MarceloFarrMintii/makio-plugin"
+}
