@@ -83,4 +83,4 @@ Ninguna herramienta cobra. La persona revisa y paga en la página de Makio.
 
 **Documentation.** Tools, inputs, outputs, side effects, errors and limits: https://makio.cl/desarrolladores/mcp
 
-**Files.** `plugin.json`, `mcp.json` and `skills/` follow the Agent Plugins 1.0.0 specification. `.claude-plugin/` and `.mcp.json` are for Claude Code, `.cursor-plugin/` for Cursor and Grok Bot, and `gemini-extension.json` for Gemini CLI.
+**Files.** `plugin.json`, `mcp.json` and `skills/` follow the Agent Plugins 1.0.0 specification. `.claude-plugin/` and `.mcp.json` are for Claude Code, `claude/` is the version for the Claude directory, without scripts, `.cursor-plugin/` for Cursor and Grok Bot, and `gemini-extension.json` for Gemini CLI.
