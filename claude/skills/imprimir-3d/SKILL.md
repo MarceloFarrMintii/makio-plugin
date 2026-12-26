@@ -9,27 +9,19 @@ description: Cotiza, genera y pide impresiones 3D con despacho en Chile. Usar cu
 
 | Caso | Herramienta |
 |---|---|
-| Un archivo en el disco, con internet | Subirlo con `curl` (abajo) |
-| Un archivo en un entorno sin internet, como el de Claude en la web | `enviar_modelo_3d` (abajo) |
+| Un archivo que tiene la persona | `subir_modelo_3d`: muestra dónde subirlo |
+| Un archivo en el entorno del asistente | `enviar_modelo_3d` (abajo) |
 | Una idea simple: caja, soporte, placa, llavero | `disenar_pieza_3d` |
 | Llaveros, letras volumétricas, trofeos, lámparas, floreros, relojes, ajedrez | `personalizar_pieza_de_galeria`; para una serie con textos distintos, `textos` |
 | Una medalla, llavero, galvano, logo de sobremesa o sello con un logo en PNG, JPG o SVG | `crear_pieza_con_logo` (abajo) |
 | Un cerro, volcán, isla o ciudad | `relieve_de_chile`; con `paneles` 2 o 3 genera un mural de hasta 72 cm |
-| Una forma orgánica o compleja | Modelarla con OpenSCAD, CadQuery, Blender o Claude 3D Builds y subir el STL |
+| Una forma orgánica o compleja | Modelarla con OpenSCAD, CadQuery, Blender o Claude 3D Builds y enviar el STL |
 
-## Subir un archivo local
-
-Hasta 4 MB:
-
-```bash
-curl -sS --data-binary @pieza.stl "https://makio.cl/api/v1/modelos?nombre=pieza.stl&origen=claude-code"
-```
-
-La respuesta incluye `modelo.id`, el precio y `enlaces.comprar`. Para archivos más grandes, `subir_modelo_3d` entrega una URL firmada y los comandos. Un STL no guarda su unidad: si la medida sale rara, agrega `&unidad=cm` o `&unidad=pulgadas`.
-
-## Enviar un archivo sin internet
+## Enviar un archivo del entorno
 
 `enviar_modelo_3d` llamada sin líneas entrega un script de Python que convierte el archivo en líneas de texto. Ejecutarlo y copiar las líneas, sin cambios, en la misma herramienta. La respuesta indica si falta alguna. No pedir a la persona que suba el archivo. Con archivos muy detallados, como relieves o figuras escaneadas, conviene la tarjeta de `subir_modelo_3d`.
+
+Un STL no guarda su unidad. Si la medida sale rara, repetir con `unidad`.
 
 ## Crear una pieza con un logo
 

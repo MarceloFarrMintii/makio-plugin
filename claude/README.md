@@ -13,7 +13,7 @@ Versión del plugin para el directorio de Claude. Reúne el conector de Makio (`
 
 ## Qué envía
 
-El archivo 3D o los pasos del diseño, las opciones de impresión y la comuna, a makio.cl. La skill puede subir un archivo local con `curl` a `https://makio.cl/api/v1/modelos`, del mismo servicio que el conector. Los modelos se guardan con un identificador aleatorio y los ve quien tenga el enlace: no conviene subir diseños confidenciales. No se envían la conversación, contraseñas ni datos de pago.
+El archivo 3D o los pasos del diseño, las opciones de impresión y la comuna, a makio.cl, por el conector. Los modelos se guardan con un identificador aleatorio y los ve quien tenga el enlace: no conviene subir diseños confidenciales. No se envían la conversación, contraseñas ni datos de pago.
 
 Ninguna herramienta cobra ni crea pedidos. La persona revisa y paga en makio.cl.
 
