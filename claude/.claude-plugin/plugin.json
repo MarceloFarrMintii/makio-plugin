@@ -1,7 +1,7 @@
 {
   "name": "makio",
   "displayName": "Makio · Impresión 3D",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Cotiza, genera y pide impresiones 3D en Chile: archivos STL, 3MF, OBJ y STEP, catálogo configurable, relieves de cualquier lugar del país y despacho a todas las comunas.",
   "author": {
     "name": "Makio"

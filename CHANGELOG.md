@@ -1,5 +1,9 @@
 # Cambios
 
+## Directorio de Claude, 1.2.0 · 26-12-2026
+
+- Sólo la carpeta `claude/`: la guía ya no pide ejecutar programas que entrega el conector. Detalle en `claude/CHANGELOG.md`.
+
 ## 1.1.0 · 26-12-2026
 
 - Manifiesto para Grok Bot y Cursor: `.cursor-plugin/plugin.json`, `mcp.json` y logo.
