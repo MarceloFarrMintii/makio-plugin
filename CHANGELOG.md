@@ -1,5 +1,9 @@
 # Cambios
 
+## Directorio de Claude, 1.2.1 · 26-12-2026
+
+- `claude/README.md` describe lo mismo con menos detalle técnico, según las reglas de texto del directorio.
+
 ## Directorio de Claude, 1.2.0 · 26-12-2026
 
 - Sólo la carpeta `claude/`: la guía ya no pide ejecutar programas que entrega el conector. Detalle en `claude/CHANGELOG.md`.
