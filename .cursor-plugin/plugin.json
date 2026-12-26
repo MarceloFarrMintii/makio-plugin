@@ -12,5 +12,5 @@
   "category": "integrations",
   "tags": ["3d-printing", "manufacturing", "shopping"],
   "skills": "./skills/",
-  "mcpServers": "./mcp.json"
+  "mcpServers": "./.mcp.json"
 }

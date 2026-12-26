@@ -28,6 +28,12 @@ gemini extensions install https://github.com/MarceloFarrMintii/makio-plugin
 
 Hay seis plantillas de Bot, con instrucciones en español e inglés: https://makio.cl/conectar/grok-bot. El manifiesto del plugin para Grok Bot y Cursor está en `.cursor-plugin/plugin.json`.
 
+**GitHub Copilot CLI**
+
+```
+copilot plugin install MarceloFarrMintii/makio-plugin
+```
+
 **Sólo la skill**
 
 ```
@@ -35,6 +41,13 @@ npx skills add MarceloFarrMintii/makio-plugin
 ```
 
 **Claude, ChatGPT y otros clientes MCP**: agregar un conector con la dirección `https://makio.cl/mcp`. Instrucciones en https://makio.cl/conectar
+
+## Skills
+
+| Skill | Función | Requiere |
+|---|---|---|
+| `check-3d-print` | Revisa un STL antes de imprimirlo: medidas, paredes delgadas, agujeros en la malla, partes sueltas y voladizos. Sirve con cualquier impresora | Python 3.9 o superior. Funciona sin internet y no envía el archivo |
+| `imprimir-3d` | Cotiza, genera y pide piezas en Makio | Internet |
 
 ## Herramientas
 
@@ -51,3 +64,23 @@ npx skills add MarceloFarrMintii/makio-plugin
 | `estado_pedido` | Informa la etapa del pedido |
 
 Ninguna herramienta cobra. La persona revisa y paga en la página de Makio.
+
+## In English
+
+**`check-3d-print`.** Guides the design of a part for FDM printing and checks the exported STL with an offline script: size, wall thickness, open and non-manifold edges, flipped normals, loose shells, overhangs and bed contact. Python 3.9 standard library only. It works with any printer, sends nothing and does not use Makio.
+
+**`imprimir-3d` and the MCP server.** They let an agent measure an STL, 3MF, OBJ or STEP file, build a solid from a list of steps in millimeters, check it for 3D printing (thin walls, loose parts, size) and return its weight, print time and price.
+
+**Requirements.** Internet access. No account, API key or local install. `imprimir-3d` uses `curl` to upload files of up to 4 MB, and Python 3 only when the agent has no internet access.
+
+**What it sends.** The 3D file or the design steps, the options and the comuna, to https://makio.cl. Uploaded models are stored under a random id: anyone with the link can see them. Do not upload confidential designs.
+
+**Privacy.** https://makio.cl/legal/privacidad
+
+**Support.** hola@makio.cl
+
+**Limits.** Manufacture and delivery are only available in Chile, with prices in CLP. Measuring, designing and downloading the STL work from any country. Tool responses are in Spanish. One part measures up to 250 × 250 × 250 mm. No tool charges or places orders: the person reviews and pays on the website.
+
+**Documentation.** Tools, inputs, outputs, side effects, errors and limits: https://makio.cl/desarrolladores/mcp
+
+**Files.** `plugin.json`, `mcp.json` and `skills/` follow the Agent Plugins 1.0.0 specification. `.claude-plugin/` and `.mcp.json` are for Claude Code, `.cursor-plugin/` for Cursor and Grok Bot, and `gemini-extension.json` for Gemini CLI.

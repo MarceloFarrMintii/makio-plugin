@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "makio",
+  "version": "1.1.0",
+  "description": "Measures STL, 3MF, OBJ and STEP files, builds printable parts from dimensions, checks them for 3D printing and quotes their manufacture and delivery in Chile.",
+  "author": { "name": "Makio", "url": "https://makio.cl" },
+  "homepage": "https://makio.cl/desarrolladores/mcp",
+  "repository": "https://github.com/MarceloFarrMintii/makio-plugin",
+  "license": "MIT",
+  "keywords": ["3d-printing", "cad", "stl", "step", "3mf", "manufacturing", "chile", "mcp"]
+}
