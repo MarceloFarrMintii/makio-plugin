@@ -7,7 +7,7 @@
     {
       "name": "makio",
       "source": "./",
-      "description": "Cotiza, genera y pide impresiones 3D en Chile: precio final al instante, catálogo configurable, relieves de cualquier lugar del país y despacho a todas las comunas."
+      "description": "Cotiza, genera y pide impresiones 3D en Chile: archivos STL, 3MF, OBJ y STEP, catálogo configurable, relieves de cualquier lugar del país y despacho a todas las comunas."
     }
   ]
 }

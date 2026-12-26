@@ -28,11 +28,11 @@ La respuesta incluye `modelo.id`, el precio y `enlaces.comprar`. Para archivos m
 
 ## Enviar un archivo sin internet
 
-Si el entorno de código no tiene salida a la red, no hay que pedirle a la persona que suba el archivo. `enviar_modelo_3d` llamada sin líneas entrega un script de Python que convierte el archivo en líneas de texto. Se ejecuta y las líneas se copian, sin cambios, en la misma herramienta. La respuesta indica si falta alguna. Con archivos muy detallados, como relieves o figuras escaneadas, conviene la tarjeta de `subir_modelo_3d`.
+`enviar_modelo_3d` llamada sin líneas entrega un script de Python que convierte el archivo en líneas de texto. Ejecutarlo y copiar las líneas, sin cambios, en la misma herramienta. La respuesta indica si falta alguna. No pedir a la persona que suba el archivo. Con archivos muy detallados, como relieves o figuras escaneadas, conviene la tarjeta de `subir_modelo_3d`.
 
 ## Taller específico
 
-Makio asigna el taller sin costo. Si la persona nombra uno (por ejemplo, Rabbit Hole), se agrega `taller` en la cotización y en `preparar_compra`. `materiales_y_precios` lista los identificadores. Informar antes de entregar el enlace: el precio con ese taller, que es mayor y cerrado; el precio con uno asignado por Makio; la confirmación posterior al pago; y que Makio es independiente de ese taller.
+Makio asigna el taller sin costo. Si la persona nombra uno (por ejemplo, Rabbit Hole), se agrega `taller` en la cotización y en `preparar_compra`. `materiales_y_precios` lista los identificadores. Informar antes de entregar el enlace: el precio con ese taller, que es mayor; el precio con uno asignado por Makio; la confirmación posterior al pago; y que Makio es independiente de ese taller.
 
 ## Diseñar para que se pueda imprimir
 
@@ -56,7 +56,7 @@ Makio asigna el taller sin costo. Si la persona nombra uno (por ejemplo, Rabbit 
 
 1. Revisar la imagen que devuelve la herramienta: que la forma sea la pedida.
 2. Leer los avisos (paredes delgadas, partes sueltas, tamaño) y corregir el diseño si corresponde.
-3. Informar precio, material, medidas y plazo. El precio es definitivo e incluye IVA; sólo se agrega el despacho.
+3. Informar precio, material, medidas y plazo. El precio no incluye el despacho.
 4. Si el total no alcanza el pedido mínimo, informarlo: se puede completar con más unidades u otras piezas.
 
 `preparar_compra` reúne varias piezas en un carro. La persona revisa y paga en la página: ninguna herramienta cobra.

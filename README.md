@@ -1,6 +1,6 @@
 # Makio · Impresión 3D en Chile
 
-Plugin y skill para cotizar, generar y pedir impresiones 3D desde un asistente de IA. Precio final en pesos chilenos, con IVA, y despacho a las 346 comunas de Chile. Sin cuenta ni clave.
+Plugin y skill para cotizar, generar y pedir impresiones 3D desde un asistente de IA. Despacho a las 346 comunas de Chile. No requiere cuenta ni clave.
 
 *3D printing service in Chile. Quote, design and order parts from any MCP client. Prices in CLP, delivery anywhere in Chile.*
 
