@@ -1,6 +1,6 @@
 ---
 name: imprimir-3d
-description: Cotiza, genera y pide impresiones 3D con despacho en Chile. Usar cuando la persona quiere fabricar una pieza en Chile, saber cuánto cuesta imprimir un archivo STL, 3MF, OBJ o STEP, obtener un repuesto, un objeto con nombre o texto, letras para un local, una medalla, llavero, galvano o sello con un logo, o el relieve de un cerro.
+description: Cotiza, genera y pide impresiones 3D con despacho en Chile. Usar cuando la persona quiere fabricar una pieza en Chile, saber cuánto cuesta imprimir un archivo STL, 3MF, OBJ o STEP, obtener un repuesto, un objeto con nombre o texto, letras para un local, una medalla, llavero, galvano o sello con un logo, una foto en relieve que se ve a contraluz (litofanía), o el relieve de un cerro.
 ---
 
 # Imprimir en 3D en Chile con Makio
@@ -10,11 +10,15 @@ description: Cotiza, genera y pide impresiones 3D con despacho en Chile. Usar cu
 | Caso | Herramienta |
 |---|---|
 | Un archivo en el disco, con internet | Subirlo con `curl` (abajo) |
-| Un archivo en un entorno sin internet, como el de Claude en la web | `enviar_modelo_3d` (abajo) |
+| Un archivo que tiene la persona, o en un entorno sin internet | `subir_modelo_3d`: la persona lo sube en la tarjeta o en la página |
+| Un archivo publicado en una dirección https | `cotizar_impresion_3d`, con `url` |
 | Una idea simple: caja, soporte, placa, llavero | `disenar_pieza_3d` |
 | Llaveros, letras volumétricas, trofeos, lámparas, floreros, relojes, ajedrez | `personalizar_pieza_de_galeria`; para una serie con textos distintos, `textos` |
 | Una medalla, llavero, galvano, logo de sobremesa o sello con un logo en PNG, JPG o SVG | `crear_pieza_con_logo` (abajo) |
+| Un logo de 25 a 60 cm para pegar al muro, con un color por zona | `crear_logo_para_pared` (abajo) |
+| Una foto en relieve que se ve a contraluz, como placa, placa curva o llavero | `crear_litofania` (abajo) |
 | Un cerro, volcán, isla o ciudad | `relieve_de_chile`; con `paneles` 2 o 3 genera un mural de hasta 72 cm |
+| Un relieve con una ruta de trekking o bicicleta | `relieve_de_chile` con `ruta: true`: entrega un enlace donde la persona sube su archivo GPX. No pedir ni copiar coordenadas |
 | Una forma orgánica o compleja | Modelarla con OpenSCAD, CadQuery, Blender o Claude 3D Builds y subir el STL |
 
 ## Subir un archivo local
@@ -25,19 +29,34 @@ Hasta 4 MB:
 curl -sS --data-binary @pieza.stl "https://makio.cl/api/v1/modelos?nombre=pieza.stl&origen=claude-code"
 ```
 
-La respuesta incluye `modelo.id`, el precio y `enlaces.comprar`. Para archivos más grandes, `subir_modelo_3d` entrega una URL firmada y los comandos. Un STL no guarda su unidad: si la medida sale rara, agrega `&unidad=cm` o `&unidad=pulgadas`.
-
-## Enviar un archivo sin internet
-
-`enviar_modelo_3d` llamada sin líneas entrega un script de Python que convierte el archivo en líneas de texto. Ejecutarlo y copiar las líneas, sin cambios, en la misma herramienta. La respuesta indica si falta alguna. No pedir a la persona que suba el archivo. Con archivos muy detallados, como relieves o figuras escaneadas, conviene la tarjeta de `subir_modelo_3d`.
+La respuesta incluye `modelo.id`, el precio y `enlaces.comprar`. Para archivos más grandes, de hasta 60 MB, `subir_modelo_3d` entrega el enlace donde la persona los sube. Un STL no guarda su unidad: si la medida sale rara, agrega `&unidad=cm` o `&unidad=pulgadas`.
 
 ## Crear una pieza con un logo
 
-1. Preguntar a la persona si tiene autorización para usar el logo. Sin su respuesta, la herramienta no crea la pieza.
-2. `crear_pieza_con_logo` llamada sin líneas entrega un script de Python que reduce la imagen a unas 30 a 80 líneas de texto. Ejecutarlo y copiar las líneas, sin cambios, en la misma herramienta, con la pieza, la medida y el texto.
-3. Revisar en la imagen que el relieve muestre el dibujo. Si se levantó el fondo o falta una zona, repetir con el código de carga y otro `umbral` o `invertir`, sin volver a enviar las líneas.
+1. Preguntar a la persona si tiene autorización para usar el logo. Informar que el dibujo queda en relieve, en un solo color.
+2. Con el logo en PNG o JPG y una terminal con internet:
 
-Sin un entorno de código, la primera llamada entrega también un enlace a la página con la pieza y las medidas elegidas, donde la persona sube la imagen.
+```bash
+curl -sS -F imagen=@logo.png -F producto=medalla -F tam=60 -F cantidad=20 -F autoriza=si -F origen=claude-code https://makio.cl/api/v1/insignia
+```
+
+   `producto` y `tam`, el lado mayor en mm: `medalla` 45 a 100, `llavero` 30 a 80, `galvano` 100 a 200, `logo` 100 a 230, `sello` 20 a 80. También acepta `texto`, `base`, `material`, `color` y `comuna`. `autoriza=si` declara lo que respondió la persona.
+3. Mirar la foto de `logo.foto`: el relieve debe mostrar el dibujo. Si se levantó el fondo o falta una zona, repetir con otro `umbral`, de 3 a 97, o con `invertir=true`.
+
+Con un SVG, o sin terminal, `crear_pieza_con_logo` entrega un enlace con la pieza y la medida elegidas, donde la persona sube la imagen y ve el precio.
+
+## Crear un logo para pared
+
+Con la misma autorización, `crear_logo_para_pared` entrega un enlace con el lado mayor (`tam`, 250 a 600 mm), el espesor y el material elegidos. Ahí la persona sube la imagen, corrige los colores de cada zona y ve las partes, el precio y la plantilla de montaje.
+
+PLA sólo en interior y lejos del sol; para exterior, ASA. Cada zona usa el plástico más parecido, no el tono exacto de la marca. No incluye luz, adhesivo ni instalación.
+
+## Crear una litofanía
+
+1. Preguntar a la persona si la foto es suya o tiene permiso para usarla, y si están de acuerdo quienes aparecen.
+2. `crear_litofania` entrega un enlace con el formato, la proporción y la medida elegidos. Ahí la persona sube la foto, elige el encuadre y ve la pieza a contraluz y su precio.
+
+Informar que la vista a contraluz es una simulación y que se vende sólo la pieza, sin luz ni partes eléctricas. La foto se procesa en el navegador de la persona.
 
 ## Taller específico
 

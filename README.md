@@ -54,12 +54,13 @@ npx skills add MarceloFarrMintii/makio-plugin
 | Herramienta | Función |
 |---|---|
 | `cotizar_impresion_3d` | Mide un STL, 3MF, OBJ o STEP y entrega el precio |
-| `subir_modelo_3d`, `enviar_modelo_3d` | Reciben el archivo de la persona o del asistente |
+| `subir_modelo_3d`, `enviar_modelo_3d` | Entregan la tarjeta y el enlace donde la persona sube su archivo |
 | `disenar_pieza_3d` | Construye un sólido a partir de medidas |
 | `personalizar_pieza_de_galeria` | Configura uno de 94 modelos |
-| `crear_pieza_con_logo` | Medalla, llavero, galvano, logo de sobremesa o sello a partir de un PNG, JPG o SVG |
-| `crear_litofania` | Placa en relieve que muestra una foto a contraluz |
-| `relieve_de_chile` | Genera el relieve de cualquier lugar del país |
+| `crear_pieza_con_logo` | Enlace para una medalla, llavero, galvano, logo de sobremesa o sello a partir de un PNG, JPG o SVG |
+| `crear_logo_para_pared` | Enlace para un logo de 25 a 60 cm que se pega al muro, con un color por zona |
+| `crear_litofania` | Enlace para una placa en relieve que muestra una foto a contraluz |
+| `relieve_de_chile` | Genera el relieve de cualquier lugar del país. Con una ruta GPX, entrega el enlace para subirla |
 | `materiales_y_precios` | Tarifas, colores, plazos y talleres |
 | `preparar_compra` | Devuelve el total y el enlace donde la persona paga |
 | `estado_pedido` | Informa la etapa del pedido |
@@ -72,9 +73,9 @@ Ninguna herramienta cobra. La persona revisa y paga en la página de Makio.
 
 **`imprimir-3d` and the MCP server.** They let an agent measure an STL, 3MF, OBJ or STEP file, build a solid from a list of steps in millimeters, check it for 3D printing (thin walls, loose parts, size) and return its weight, print time and price.
 
-**Requirements.** Internet access. No account, API key or local install. `imprimir-3d` uses `curl` to upload files of up to 4 MB, and Python 3 only when the agent has no internet access.
+**Requirements.** Internet access. No account, API key or local install. `imprimir-3d` uses `curl` to upload 3D files of up to 4 MB and logos. Without a terminal, the person uploads them on the website.
 
-**What it sends.** The 3D file or the design steps, the options and the comuna, to https://makio.cl. For a logo part, its shape. For a lithophane, the photo reduced to 180 points in grayscale. Uploaded models are stored under a random id: anyone with the link can see them. Do not upload confidential designs.
+**What it sends.** The 3D file or the design steps, the options and the comuna, to https://makio.cl. For a logo part, the image if it is sent from the terminal, or its outline if the person uploads it on the website: the image is not stored. For a lithophane, the crop in grayscale. For a GPX route, a simplified track. Uploaded models are stored under a random id: anyone with the link can see them. Do not upload confidential designs.
 
 **Privacy.** https://makio.cl/legal/privacidad
 
